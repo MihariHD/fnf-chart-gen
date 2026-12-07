@@ -184,6 +184,8 @@ const CHS={"p0": {"u": "data:image/webp;base64,UklGRmKTAABXRUJQVlA4WAoAAAAQAAAAq
 <label class="w"><span data-i="eng"></span><select id="eng"><option value="psych">Psych Engine 1.0.4</option><option value="codename">Codename Engine 1.0.1</option><option value="vslice">V-Slice (FNF 0.8.x)</option><option value="legacy">Kade / Andromeda / vanilla (legacy)</option></select></label>
 <label class="w"><input id="hold" type="checkbox" checked><span data-i="hold"></span></label>
 <label class="w"><input id="noau" type="checkbox"><span data-i="noau"></span></label>
+<label class="w"><input id="oggc" type="checkbox" checked><span data-i="oggc"></span></label>
+<label class="w"><span data-i="ogQ"></span><select id="oggq"><option value="1" data-i="ogQ1"></option><option value="2" data-i="ogQ2" selected></option><option value="3" data-i="ogQ3"></option></select></label>
 <label class="w"><input id="snap" type="checkbox"><span data-i="snap"></span></label>
 </div></div>
 
@@ -213,6 +215,7 @@ const CHS={"p0": {"u": "data:image/webp;base64,UklGRmKTAABXRUJQVlA4WAoAAAAQAAAAq
 <button id="edb" class="dim" type="button" disabled data-i="edBtn"></button>
 <button id="anb" class="dim" type="button" disabled data-i="anBtn"></button>
 <button id="bko" class="dim" type="button" data-i="bkB"></button>
+<button id="ogb" class="dim" type="button" data-i="ogB"></button>
 </div>
 <p id="bks" class="hint" role="status"></p>
 <p class="hint" data-i="hint"></p>
@@ -232,9 +235,16 @@ const CHS={"p0": {"u": "data:image/webp;base64,UklGRmKTAABXRUJQVlA4WAoAAAAQAAAAq
 <div class="er"><button id="edx" class="dim" type="button" aria-label="Close">✕</button><button id="edp" class="dim" type="button" aria-label="Play">▶</button><button id="edu" class="dim" type="button" aria-label="Undo">↶</button><button id="edk" class="alt" type="button" aria-label="Hit sound">🔔</button><button id="edad" class="dim" type="button" data-i="edAdd"></button><button id="edo" class="alt" type="button" data-i="edOk" style="margin-left:auto"></button></div>
 <div class="er"><select id="eds" aria-label="Snap"><option value="4">1/4</option><option value="8">1/8</option><option value="16" selected>1/16</option><option value="32">1/32</option><option value="0" data-i="edFree"></option></select><button id="edzo" class="dim" type="button" aria-label="Zoom out">−</button><button id="edzi" class="dim" type="button" aria-label="Zoom in">+</button><button id="edpv" class="dim" type="button">⇤</button><button id="ednx" class="dim" type="button">⇥</button><span id="edi"></span></div>
 <div class="er"><button data-a="L" class="dim" type="button">◀</button><button data-a="R" class="dim" type="button">▶</button><button data-a="U" class="dim" type="button">▲</button><button data-a="D" class="dim" type="button">▼</button><button data-a="M" class="dim" type="button">S−</button><button data-a="P" class="dim" type="button">S+</button><button data-a="X" class="dim" type="button" aria-label="Delete">🗑</button></div>
-<div class="er"><button id="edsm" class="dim" type="button">▭</button><button data-a="C" class="dim" type="button">⧉</button><button data-a="V" class="dim" type="button">📋</button><button data-a="F" class="dim" type="button">⇋</button><button data-a="W" class="dim" type="button">⇄</button><button data-a="Q" class="dim" type="button">⌗</button><button data-a="K" class="dim" type="button">🧹</button></div>
+<div class="er"><button id="edsm" class="dim" type="button">▭</button><button data-a="C" class="dim" type="button">⧉</button><button data-a="V" class="dim" type="button">📋</button><button data-a="F" class="dim" type="button">⇋</button><button data-a="W" class="dim" type="button">⇄</button><button data-a="Q" class="dim" type="button">⌗</button><button data-a="K" class="dim" type="button">🧹</button><button data-a="S" class="dim" type="button">🎲</button><button data-a="B" class="dim" type="button">↔</button></div>
 </div><canvas id="edc"></canvas><input id="edr" type="range" min="0" max="1000" value="0" aria-label="Position"></div><audio id="edau" hidden></audio></div>
 <div id="an" class="ov" hidden role="dialog" aria-modal="true"><div class="box" style="max-width:460px;max-height:100%;overflow:auto;text-align:left"><h2 data-i="anT" style="text-align:center"></h2><canvas id="ang" style="height:110px;border:3px solid #000"></canvas><p class="hint" id="anh" style="margin:6px 0 10px"></p><div id="ant"></div><button id="anx" type="button" data-i="sX" style="margin-top:12px"></button></div></div>
+<div id="ogv" class="ov" hidden role="dialog" aria-modal="true"><div class="box" style="max-width:460px;max-height:100%;overflow:auto;text-align:left"><h2 data-i="ogT" style="text-align:center"></h2><p class="hint" data-i="ogH"></p>
+<button id="ogp" class="alt" type="button" data-i="ogF"></button><input id="ogf" type="file" accept="audio/*,.ogg,.mp3,.wav,.m4a,.flac,.aac,.opus" multiple hidden>
+<div id="ogl" class="hint" style="margin:8px 0"></div>
+<label class="w"><span data-i="ogQ"></span><select id="ogs"><option value="1" data-i="ogQ1"></option><option value="2" data-i="ogQ2" selected></option><option value="3" data-i="ogQ3"></option></select></label>
+<label class="w"><input id="ogn" type="checkbox"><span data-i="ogN"></span></label>
+<progress id="ogr" max="100" value="0" style="width:100%;margin:8px 0" hidden></progress><p id="ogm" role="status" class="hint"></p>
+<button id="ogg" type="button" data-i="ogGo"></button><button id="ogx" class="dim" type="button" data-i="sX" style="margin-top:8px"></button></div></div>
 <div id="set" class="ov" hidden role="dialog" aria-modal="true"><div class="box">
 <h2 data-i="sT"></h2>
 <h3 data-i="sG1"></h3>
@@ -780,15 +790,27 @@ function emit(C){
     files.push({n:`data/songs/${n}/${n}-chart.json`,d:J(vm.chart)},{n:`data/songs/${n}/${n}-metadata.json`,d:J(vm.meta)},{n:`songs/${n}/${inst}`,d:A.bytes},...V2.map(([x,y])=>({n:`songs/${n}/Voices${x}.${ext(y.file)}`,d:y.bytes})))}
   else files.push({n:`songs/${n}/meta.json`,d:J({name:n,displayName:n,bpm:p.bpm,beatsPerMeasure:4,stepsPerBeat:4,needsVoices:C.voices,difficulties:ds})},
     ...ds.map(d=>({n:`songs/${n}/charts/${d}.json`,d:J(codename(C,n))})),{n:`songs/${n}/song/${inst}`,d:A.bytes},...vf(`songs/${n}/song`));
-  out={blob:zip($('noau').checked?files.filter(f=>!/\.(wav|mp3|ogg|flac|m4a|aac|opus)$/i.test(f.n)):files),name:`${n}-${p.eng}.zip`};lastC=C;$('pl').disabled=false;$('edb').disabled=false;$('anb').disabled=false;
+  const zf=$('noau').checked?files.filter(f=>!/\.(wav|mp3|ogg|flac|m4a|aac|opus)$/i.test(f.n)):files;out={blob:zip(zf),files:zf,name:`${n}-${p.eng}.zip`};lastC=C;$('pl').disabled=false;$('edb').disabled=false;$('anb').disabled=false;
   draw(C,A.dur);$('dl').disabled=false;try{bkHook(C,p,n,ds,files)}catch(e){}
   const per=[0,1,2,3].map(i=>C.notes.filter(x=>x.t/1000>A.dur*i/4&&x.t/1000<=A.dur*(i+1)/4).length).join(' / ');
   setSt('sDone',C.notes.length,per,t(C.segs.length?'mSeg':C.two?'mTwo':C.voices?'mOne':'mNo'));
 }
 $('go').onclick=async()=>{if(!A)return;$('go').disabled=true;setSt('sWork');await wait();try{build()}catch(err){setSt('sFail',err.message)}$('go').disabled=false};
-$('dl').onclick=()=>{
+$('dl').onclick=async()=>{
   if(!out)return;
-  const a=document.createElement('a');a.href=URL.createObjectURL(out.blob);a.download=out.name;document.body.appendChild(a);a.click();a.remove();
+  let blob=out.blob;
+  const aud=$('oggc').checked&&out.files?out.files.filter(f=>AUDX.test(f.n)&&!/\.ogg$/i.test(f.n)):[];
+  if(aud.length){
+    $('dl').disabled=true;
+    try{
+      const q=+$('oggq').value,rep=new Map();let i=0;
+      for(const f of aud){const nm=f.n.split('/').pop(),i0=i++;rep.set(f,await ogCached(f.d,q,0,p=>setSt('ogWork',nm,Math.round((i0+p)/aud.length*100))))}
+      blob=zip(out.files.map(f=>rep.has(f)?{n:f.n.replace(/\.[^./]+$/,'.ogg'),d:rep.get(f)}:f));
+      setSt('ogOk',aud.length);
+    }catch(err){setSt('ogErr',err.message||String(err));$('dl').disabled=false;return}
+    $('dl').disabled=false;
+  }
+  saveBlob(blob,out.name);
 };
 /* ===== Проверка чарта (мини-игра) ===== */
 const POS0={o:{x:.2,y:.9,s:1.05,f:0},p:{x:.8,y:.9,s:.72,f:0},g:{x:.5,y:.74,s:.7,f:0}};
@@ -1061,6 +1083,7 @@ function ptStart(mob){
     {
       cx.restore();{const hy=land?30:14;drawHp(cx,W,hy,S.hp,Math.max(0,tm)/(60000/C.p.bpm),tm);cx.textAlign='center';cx.fillStyle='#fff';cx.font='700 '+(land?15:13)+'px '+FNT;ft(cx,'Score: '+S.sc,W/2,hy+30);
       cx.fillStyle='rgba(0,0,0,.55)';cx.fillRect(0,0,W,7);for(let i=0;i<80;i++)if(DB[i]){cx.fillStyle=`hsl(${200-Math.min(1,DB[i]/DM)*200},90%,60%)`;cx.fillRect(i*W/80,7-1-Math.min(1,DB[i]/DM)*5.5,W/80+.5,1+Math.min(1,DB[i]/DM)*5.5)}
+      cx.fillStyle='#ff3355';for(const n of N)if(n.s==1&&n.st==2)cx.fillRect(Math.min(W-2,n.t/(A.dur*1000)*W),0,2,7);
       cx.fillStyle='#fff';cx.fillRect(Math.max(0,Math.min(1,tm/(A.dur*1000)))*W-1,0,2,7)}
     }
     if(!land){cx.fillStyle='#0b0c0e';cx.fillRect(0,top,W,H-top)}if(land){cx.fillStyle='rgba(255,255,255,.1)';for(let l=0;l<=4;l++)cx.fillRect(px0+l*pw-.5,56,1,H-56)}else{cx.fillStyle='rgba(255,255,255,.05)';cx.fillRect(px0,top,4*pw,H-top)}
@@ -1292,12 +1315,14 @@ function edTool(a){
   else if(a=='F'){for(const n of G)n.lane=3-n.lane}
   else if(a=='W'){for(const n of G)n.side=1-n.side}
   else if(a=='Q'){for(const n of G)n.t=Math.round(edSnap(n.t))}
+  else if(a=='S'){const pm=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pm[i],pm[j]]=[pm[j],pm[i]]}for(const n of G)n.lane=pm[n.lane]}
+  else if(a=='B'){const lo=Math.min(...G.map(n=>n.t)),hi=Math.max(...G.map(n=>n.t+(n.sus||0)));for(const n of G)n.t=Math.round(lo+hi-n.t-(n.sus||0))}
   ED.dtm=0;
 }
 const edJump=d=>{edPause();const v=ED.vt,ts=[...new Set(ED.notes.map(n=>n.t))].sort((x,y)=>x-y),q=d>0?ts.find(x=>x>v+2):[...ts].reverse().find(x=>x<v-2);if(q!=null)ED.vt=q};
 function edTitles(){
   for(const [id,k] of Object.entries({edsm:'tSel',edpv:'tPv',ednx:'tNx'})){const e=$(id);if(e){e.title=t(k);e.setAttribute('aria-label',t(k))}}
-  const M={C:'tCp',V:'tPs',F:'tMr',W:'tSw',Q:'tQ',K:'tDd',X:'tX',L:'tL',R:'tR',U:'tU',D:'tD',M:'tSm',P:'tSp'};
+  const M={C:'tCp',V:'tPs',F:'tMr',W:'tSw',Q:'tQ',K:'tDd',S:'tSh',B:'tRv',X:'tX',L:'tL',R:'tR',U:'tU',D:'tD',M:'tSm',P:'tSp'};
   for(const b of document.querySelectorAll('#edh [data-a]')){const k=M[b.dataset.a];if(k){b.title=t(k);b.setAttribute('aria-label',t(k))}}
 }
 function edFrame(){
@@ -1411,7 +1436,7 @@ const SD={rem:1,an:1,bak:1,bakN:20,bakA:1,form:null},SET=Object.assign({},SD);le
 try{Object.assign(SET,JSON.parse(localStorage.getItem('fnfSet')||'{}'))}catch(e){}
 SET.bakN=Math.min(50,Math.max(3,Math.round(+SET.bakN)||20));
 const saveSet=()=>{try{localStorage.setItem('fnfSet',JSON.stringify(SET))}catch(e){}};
-const FORM=['spd','dens','gate','side','seed','shift','diff','eng','hold','noau','snap'],FD={},AUD=/\.(wav|mp3|ogg|flac|m4a|aac|opus)$/i,MB=1048576;
+const FORM=['spd','dens','gate','side','seed','shift','diff','eng','hold','noau','snap','oggc','oggq'],FD={},AUD=/\.(wav|mp3|ogg|flac|m4a|aac|opus)$/i,MB=1048576;
 const getForm=()=>{const o={};for(const k of FORM){const e=$(k);o[k]=e.type=='checkbox'?e.checked:e.value}return o};
 for(const k of FORM)FD[k]=getForm()[k];
 function setForm(o){
@@ -1649,7 +1674,7 @@ async function routeFiles(files){
 }
 $('fa').onclick=()=>$('fall').click();
 $('fall').onchange=e=>{const fl=[...e.target.files];e.target.value='';routeFiles(fl)};
-const modalOpen=()=>['pt','ed','set','an','lang'].some(id=>{const e=$(id);return e&&!e.hidden&&getComputedStyle(e).display!='none'});
+const modalOpen=()=>['pt','ed','set','an','lang','ogv'].some(id=>{const e=$(id);return e&&!e.hidden&&getComputedStyle(e).display!='none'});
 const hasF=e=>e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('Files');
 addEventListener('dragover',e=>{if(hasF(e)&&!modalOpen()){e.preventDefault();$('fa').classList.add('drag')}});
 addEventListener('dragleave',e=>{if(!e.relatedTarget)$('fa').classList.remove('drag')});
@@ -1670,6 +1695,173 @@ if(window.IntersectionObserver){
 }
 // «Сделать чарт» заново не должно молча стирать правки из мини-редактора
 $('go').addEventListener('click',e=>{if(lastC&&lastC.edited&&!confirm(t('goCf'))){e.stopImmediatePropagation();e.preventDefault()}},true);
+/* Минимальный Vorbis-энкодер (OGG), работает в браузере и в Node. Один размер блока 2048, floor1 + residue1, без внешних библиотек. */
+const VORBIS=(()=>{
+const BS=2048,M=1024;
+class BW{constructor(){this.b=[];this.cur=0;this.n=0}
+  w(v,n){while(n>0){const k=Math.min(8-this.n,n);this.cur|=(v&((1<<k)-1))<<this.n;v=v>>>k;n-=k;this.n+=k;if(this.n==8){this.b.push(this.cur);this.cur=0;this.n=0}}}
+  bytes(){const a=this.b.slice();if(this.n)a.push(this.cur);return Uint8Array.from(a)}}
+const ilog=v=>{let n=0;while(v>0){n++;v>>=1}return n};
+const pack32=v=>{if(v==0)return 0;const s=v<0?0x80000000:0,a=Math.abs(v),e=Math.floor(Math.log2(a)),m=Math.round(a*Math.pow(2,20-e));return(s|((e+768)<<21)|m)>>>0};
+function huff(w){const n=w.length,len=new Array(n).fill(0);let nd=w.map((x,i)=>({w:x,l:[i]}));
+  while(nd.length>1){nd.sort((a,b)=>a.w-b.w);const a=nd.shift(),b=nd.shift(),l=a.l.concat(b.l);for(const i of l)len[i]++;nd.push({w:a.w+b.w,l})}
+  return len}
+// «самый младший свободный код» заданной длины (как требует спецификация)
+function codes(len){const root={c:[null,null],leaf:0},out=[];
+  for(const L of len){
+    const dfs=(nd,d,p)=>{if(nd.leaf)return null;if(d==L)return(nd.c[0]||nd.c[1])?null:p;
+      for(let b=0;b<2;b++){const ch=nd.c[b];if(!ch)return p*2+b==0?0:((p*2+b)<<(L-d-1));const r=dfs(ch,d+1,p*2+b);if(r!==null)return r}return null};
+    const c=dfs(root,0,0);if(c===null)throw new Error('huff');
+    let nd=root;for(let i=L-1;i>=0;i--){const b=(c>>i)&1;if(i==0){nd.c[b]={c:[null,null],leaf:1}}else{if(!nd.c[b])nd.c[b]={c:[null,null],leaf:0};nd=nd.c[b]}}
+    out.push(c)}
+  return out}
+// ---------- книги ----------
+const KS=[0,1,3,7,15,31],lap=(K,s)=>{const w=[];for(let i=-K;i<=K;i++)w.push(Math.exp(-Math.abs(i)/s)+1e-6);return w};
+const SC=[0,.45,1.0,2.2,4.5,9];
+const vLens=[1,2,3,4,5].map(i=>huff(lap(KS[i],SC[i]))),
+  yW=[];for(let i=0;i<128;i++)yW.push(Math.pow(.86,i)+1e-6);
+const yLens=huff(yW),cLens=[1,2,3,4,5,5];
+const vCodes=vLens.map(codes),yCodes=codes(yLens),cCodes=codes(cLens);
+const POSTS=[1,2,3,4,5,6,7,8,9,10,11,12,14,16,18,20,23,26,30,34,39,45,52,60,70,81,94,109,127,148,172,200,233,271,315,366,426,495,576,670,780,908];
+const X=[0,1024,...POSTS],NP=X.length;
+const srt=[...X.keys()].sort((a,b)=>X[a]-X[b]);
+const LOW=[],HIGH=[];for(let i=2;i<NP;i++){let lo=0,hi=1;for(let j=0;j<i;j++){if(X[j]<X[i]&&X[j]>=X[lo])lo=j;if(X[j]>X[i]&&X[j]<=X[hi])hi=j}LOW[i]=lo;HIGH[i]=hi}
+const R=Math.pow(1/1.0649863e-7,1/255),TBL=new Float64Array(256);for(let i=0;i<256;i++)TBL[i]=Math.pow(R,i-255);
+const MULT=2;
+function rp(x0,y0,x1,y1,x){const dy=y1-y0,adx=x1-x0,ady=Math.abs(dy),e=ady*(x-x0),o=Math.trunc(e/adx);return dy<0?y0-o:y0+o}
+function rline(x0,y0,x1,y1,v){const dy=y1-y0,adx=x1-x0;let ady=Math.abs(dy);const base=Math.trunc(dy/adx),sy=dy<0?base-1:base+1;ady-=Math.abs(base)*adx;let y=y0,err=0;v[x0]=y;for(let x=x0+1;x<x1;x++){err+=ady;if(err>=adx){err-=adx;y+=sy}else y+=base;v[x]=y}}
+// желаемые Y (0..127) -> кодируемые значения + кривая пола (точно как у декодера)
+function floorEnc(des,vals,curve){
+  const fy=new Int32Array(NP),flag=new Uint8Array(NP);fy[0]=des[0];fy[1]=des[1];flag[0]=flag[1]=1;vals[0]=des[0];vals[1]=des[1];
+  const range=128;
+  for(let i=2;i<NP;i++){const lo=LOW[i],hi=HIGH[i],pr=rp(X[lo],fy[lo],X[hi],fy[hi],X[i]),want=des[i],high=range-pr,low=pr,room=Math.min(high,low)*2,diff=want-pr;let v;
+    if(diff==0)v=0;else{const cand=diff<0?-2*diff-1:2*diff;
+      if(cand<room)v=cand;else v=high>low?want-pr+low:range-1-want}
+    // проверка как у декодера
+    let f;if(v){flag[lo]=flag[hi]=flag[i]=1;if(v>=room){f=high>low?pr+v-low:pr-v+high-1}else f=(v&1)?pr-((v+1)>>1):pr+(v>>1)}else f=pr;
+    fy[i]=f;vals[i]=v}
+  let lx=0,ly=fy[srt[0]]*MULT,hx=0,idx=new Int32Array(M);
+  for(let k=1;k<NP;k++){const p=srt[k];if(flag[p]){hx=X[p];const hy=fy[p]*MULT;rline(lx,ly,hx,hy,idx);lx=hx;ly=hy}}
+  if(hx<M)for(let x=hx;x<M;x++)idx[x]=ly;
+  for(let x=0;x<M;x++)curve[x]=TBL[Math.max(0,Math.min(255,idx[x]))];
+  return fy}
+// ---------- MDCT ----------
+const WIN=new Float64Array(BS);for(let i=0;i<BS;i++){const s=Math.sin(Math.PI*(i+.5)/BS);WIN[i]=Math.sin(Math.PI/2*s*s)}
+const H=M/2,cosT=new Float64Array(H),sinT=new Float64Array(H);for(let k=0;k<H;k++){const a=-Math.PI*(k+.25)/M;cosT[k]=Math.cos(a);sinT[k]=Math.sin(a)}
+const fc=new Float64Array(H/2),fs=new Float64Array(H/2);for(let k=0;k<H/2;k++){fc[k]=Math.cos(-2*Math.PI*k/H);fs[k]=Math.sin(-2*Math.PI*k/H)}
+const rev=new Uint16Array(H);{const b=ilog(H-1);for(let i=0;i<H;i++){let r=0;for(let j=0;j<b;j++)if(i&(1<<j))r|=1<<(b-1-j);rev[i]=r}}
+const tr=new Float64Array(H),ti=new Float64Array(H),uu=new Float64Array(M);
+function mdct(x,off,out){ // x: 2048 отсчётов (уже взвешенных не обязательно): окно применяется здесь
+  for(let i=0;i<H;i++){ // свёртка
+    uu[i]=-x[off+3*H-1-i]*WIN[3*H-1-i]-x[off+3*H+i]*WIN[3*H+i];
+    uu[H+i]=x[off+i]*WIN[i]-x[off+M-1-i]*WIN[M-1-i]}
+  for(let n=0;n<H;n++){const a=uu[2*n],b=uu[M-1-2*n],c=cosT[n],s=sinT[n],j=rev[n];tr[j]=a*c-b*s;ti[j]=a*s+b*c}
+  for(let len=2;len<=H;len<<=1){const h=len>>1,st=H/len;for(let i=0;i<H;i+=len)for(let j=0;j<h;j++){const wr=fc[j*st],wi=fs[j*st],a=i+j,b=a+h,xr=tr[b]*wr-ti[b]*wi,xi=tr[b]*wi+ti[b]*wr;tr[b]=tr[a]-xr;ti[b]=ti[a]-xi;tr[a]+=xr;ti[a]+=xi}}
+  for(let k=0;k<H;k++){const c=cosT[k],s=sinT[k],yr=tr[k]*c-ti[k]*s,yi=tr[k]*s+ti[k]*c;out[2*k]=yr;out[M-1-2*k]=-yi}}
+// ---------- Ogg ----------
+const CRC=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let r=i<<24;for(let j=0;j<8;j++)r=r&0x80000000?(r<<1)^0x04c11db7:r<<1;t[i]=r>>>0}return t})();
+function page(packets,gran,serial,seq,flags){
+  const seg=[];for(const p of packets){let n=p.length;while(n>=255){seg.push(255);n-=255}seg.push(n)}
+  let tot=0;for(const p of packets)tot+=p.length;const out=new Uint8Array(27+seg.length+tot),dv=new DataView(out.buffer);
+  out.set([79,103,103,83,0,flags]);dv.setUint32(6,gran>>>0,true);dv.setUint32(10,Math.floor(gran/4294967296)>>>0,true);if(gran<0){dv.setUint32(6,0xffffffff,true);dv.setUint32(10,0xffffffff,true)}
+  dv.setUint32(14,serial,true);dv.setUint32(18,seq,true);out[26]=seg.length;out.set(seg,27);let o=27+seg.length;for(const p of packets){out.set(p,o);o+=p.length}
+  let c=0;for(let i=0;i<out.length;i++)c=((c<<8)^CRC[((c>>>24)^out[i])&255])>>>0;dv.setUint32(22,c,true);return out}
+const cb=(bw,len,lookup)=>{bw.w(0x564342,24);bw.w(1,16);bw.w(len.length,24);bw.w(0,1);bw.w(0,1);for(const l of len)bw.w(l-1,5);
+  if(!lookup){bw.w(0,4)}else{const K=lookup,E=2*K+1;bw.w(1,4);bw.w(pack32(-K),32);bw.w(pack32(1),32);bw.w(Math.max(1,ilog(E-1))-1,4);bw.w(0,1);for(let i=0;i<E;i++)bw.w(i,Math.max(1,ilog(E-1)))}};
+function headers(ch,sr,nom){
+  const a=new BW();a.w(1,8);for(const c of 'vorbis')a.w(c.charCodeAt(0),8);a.w(0,32);a.w(ch,8);a.w(sr,32);a.w(0,32);a.w(nom,32);a.w(0,32);a.w(11,4);a.w(11,4);a.w(1,1);
+  const b=new BW();b.w(3,8);for(const c of 'vorbis')b.w(c.charCodeAt(0),8);const v='FNF Chart Gen';b.w(v.length,32);for(const c of v)b.w(c.charCodeAt(0),8);b.w(0,32);b.w(1,1);
+  const s=new BW();s.w(5,8);for(const c of 'vorbis')s.w(c.charCodeAt(0),8);
+  s.w(7-1,8);cb(s,yLens,0);cb(s,cLens,0);for(let i=0;i<5;i++)cb(s,vLens[i],KS[i+1]);   // книги: 0=Y, 1=классы, 2..6=значения
+  s.w(0,6);s.w(0,16);
+  s.w(0,6);s.w(1,16);s.w((NP-2)/2,5);for(let i=0;i<(NP-2)/2;i++)s.w(0,4);s.w(1,3);s.w(0,2);s.w(0+1,8);s.w(MULT-1,2);s.w(10,4);for(let i=2;i<NP;i++)s.w(X[i],10);
+  s.w(0,6);s.w(1,16);s.w(0,24);s.w(M,24);s.w(16-1,24);s.w(6-1,6);s.w(1,8);for(let c=0;c<6;c++){if(c==0){s.w(0,3);s.w(0,1)}else{s.w(1,3);s.w(0,1)}}for(let c=1;c<6;c++)s.w(1+c,8);
+  s.w(0,6);s.w(0,16);s.w(0,1);s.w(0,1);s.w(0,2);s.w(0,8);s.w(0,8);s.w(0,8);
+  s.w(0,6);s.w(1,1);s.w(0,16);s.w(0,16);s.w(0,8);
+  s.w(1,1);
+  return[a.bytes(),b.bytes(),s.bytes()]}
+const CF=1/512,LOG=Math.log;
+// o: {off:дБ (чем меньше, тем лучше качество), alpha, cut:Гц, prog(fn)}
+async function encode(chs,sr,o){
+  o=o||{};const nch=Math.min(2,chs.length),L=chs[0].length,alpha=o.alpha??.72,off=o.off??-14,cutBin=Math.min(M,Math.round((o.cut||20000)/(sr/2)*M)),CFc=o.cf??CF;
+  const nom=o.nom||128000,serial=(Math.random()*4e9)>>>0,hd=headers(nch,sr,nom),pages=[];let seq=0;
+  pages.push(page([hd[0]],0,serial,seq++,2));pages.push(page([hd[1],hd[2]],0,serial,seq++,0));
+  const P=Math.ceil(L/M)+1,buf=[],pre=[];for(let c=0;c<nch;c++){buf.push(new Float64Array(BS));pre.push(new Float64Array(M+1))}
+  const sp=new Float64Array(M),cu=new Float64Array(M),vals=new Int32Array(NP),des=new Int32Array(NP),qq=new Int8Array(M),cls=new Int8Array(M/16),ps=new Float64Array(M+1);
+  let q=[],qb=0,qsegs=0,flush=(gran,last)=>{if(!q.length)return;pages.push(page(q,gran,serial,seq++,last?4:0));q=[];qsegs=0};
+  const sx=[...X].sort((a,b)=>a-b),bl=[],bh=[];for(let i=0;i<sx.length;i++){bl.push(i?Math.round((sx[i-1]+sx[i])/2):0);bh.push(i<sx.length-1?Math.round((sx[i]+sx[i+1])/2):M)}
+  const posBin=new Map();X.forEach((x,i)=>posBin.set(x,i));
+  for(let k=0;k<P;k++){
+    const bw=new BW();bw.w(0,1);bw.w(1,1);bw.w(1,1);
+    const act=[],QQ=[],CL=[];
+    const s0=(k-1)*M;
+    for(let c=0;c<nch;c++){const src=chs[c],b=buf[c];for(let i=0;i<BS;i++){const j=s0+i;b[i]=j>=0&&j<L?src[j]:0}
+      mdct(b,0,sp);let mx=0;for(let i=0;i<M;i++){sp[i]*=CFc;const a=Math.abs(sp[i]);if(a>mx)mx=a}
+      if(mx<1e-9){bw.w(0,1);act.push(0);QQ.push(null);CL.push(null);continue}
+      bw.w(1,1);act.push(1);
+      ps[0]=0;for(let i=0;i<M;i++)ps[i+1]=ps[i]+sp[i]*sp[i];
+      for(let i=0;i<NP;i++){const si=sx.indexOf(X[i]);const lo=bl[si],hi=Math.max(bh[si],lo+1),e=Math.max(1e-12,(ps[Math.min(M,hi)]-ps[lo])/(hi-lo)),edb=10*Math.log10(e),fdb=alpha*edb+(1-alpha)*(-30)+off,idx=Math.round(fdb/(20*Math.log10(R)))+255;let pk=0;for(let j=lo;j<Math.min(M,hi);j++){const a=Math.abs(sp[j]);if(a>pk)pk=a}const mi=Math.ceil(Math.log(Math.max(1e-9,pk/28))/Math.log(R))+255;des[i]=Math.max(0,Math.min(127,Math.round(Math.max(idx,mi)/MULT)))}
+      floorEnc(des,vals,cu);
+      for(let it=0;it<5;it++){let bad=0;for(let i=0;i<cutBin;i++){const r=Math.abs(sp[i])/cu[i];if(r>30){bad=1;const need=Math.ceil(Math.log(r/28)/Math.log(R)/MULT);let a=0;while(a+1<sx.length&&sx[a+1]<=i)a++;const pa=posBin.get(sx[a]),pb=posBin.get(sx[Math.min(a+1,sx.length-1)]);des[pa]=Math.min(127,des[pa]+need);des[pb]=Math.min(127,des[pb]+need)}}if(!bad)break;floorEnc(des,vals,cu)}
+      bw.w(vals[0],7);bw.w(vals[1],7);
+      // коды Y пишем MSB-первым
+      for(let i=2;i<NP;i++){const L2=yLens[vals[i]],cd=yCodes[vals[i]];for(let j=L2-1;j>=0;j--)bw.w((cd>>j)&1,1)}
+      const q8=new Int8Array(M),cl=new Int8Array(M/16);
+      for(let i=0;i<M;i++){let v=0;if(i<cutBin){const r=sp[i]/cu[i],a=Math.abs(r);v=Math.floor(a+.5-.08);if(v>31)v=31;if(v<0)v=0;if(r<0)v=-v}q8[i]=v}
+      for(let p=0;p<M/16;p++){let m=0;for(let i=0;i<16;i++)m=Math.max(m,Math.abs(q8[p*16+i]));let c2=0;while(KS[c2]<m)c2++;cl[p]=c2}
+      QQ.push(q8);CL.push(cl)}
+    for(let p=0;p<M/16;p++){
+      for(let c=0;c<nch;c++)if(act[c]){const L2=cLens[CL[c][p]],cd=cCodes[CL[c][p]];for(let j=L2-1;j>=0;j--)bw.w((cd>>j)&1,1)}
+      for(let c=0;c<nch;c++)if(act[c]&&CL[c][p]){const K=CL[c][p],bk=K-1,Kk=KS[K];for(let i=0;i<16;i++){const e=QQ[c][p*16+i]+Kk,L2=vLens[bk][e],cd=vCodes[bk][e];for(let j=L2-1;j>=0;j--)bw.w((cd>>j)&1,1)}}}
+    const pk=bw.bytes(),ns=Math.ceil((pk.length+1)/255);
+    if(q.length&&(qsegs+ns>240||qb+pk.length>12000)){flush(Math.min(L,(k-1)*M),false);qb=0}
+    q.push(pk);qsegs+=ns;qb+=pk.length;
+    if(k==P-1)flush(L,true);
+    if(o.prog&&k%64==0){o.prog(k/P);await new Promise(r=>setTimeout(r,0))}
+  }
+  let tot=0;for(const p of pages)tot+=p.length;const out=new Uint8Array(tot);let o2=0;for(const p of pages){out.set(p,o2);o2+=p.length}return out}
+return{encode,_t:{mdct,codes,huff,floorEnc,yLens,vLens,X,NP}}})();
+
+
+/* ===== Конвертер в OGG ===== */
+const AUDX=/\.(wav|mp3|ogg|flac|m4a|aac|opus)$/i,OGQ={1:{off:-3,cut:16000,nom:96000},2:{off:-9,cut:19000,nom:128000},3:{off:-16,cut:21000,nom:192000}},ogMem=new WeakMap();
+async function toOgg(bytes,q,norm,prog){
+  let ac;try{ac=new(window.AudioContext||window.webkitAudioContext)({sampleRate:44100})}catch(e){ac=new(window.AudioContext||window.webkitAudioContext)()}
+  let buf;try{buf=await ac.decodeAudioData(bytes.slice().buffer)}finally{try{ac.close()}catch(e){}}
+  const ch=[];for(let i=0;i<Math.min(2,buf.numberOfChannels);i++)ch.push(Float32Array.from(buf.getChannelData(i)));
+  if(norm){let m=0;for(const c of ch)for(let i=0;i<c.length;i++){const a=Math.abs(c[i]);if(a>m)m=a}if(m>.001){const g=.891/m;for(const c of ch)for(let i=0;i<c.length;i++)c[i]*=g}}
+  return VORBIS.encode(ch,buf.sampleRate,{...OGQ[q],prog});
+}
+async function ogCached(d,q,norm,prog){
+  const k=q+'|'+norm,m=ogMem.get(d);if(m&&m.k==k)return m.r;
+  const r=await toOgg(d,q,norm,prog);ogMem.set(d,{k,r});return r;
+}
+const ogList=()=>{const f=[...$('ogf').files];$('ogl').textContent=f.length?f.map(x=>x.name+' ('+(x.size/1048576).toFixed(1)+' MB)').join('\n'):'';$('ogl').style.whiteSpace='pre-line'};
+$('ogb').onclick=()=>{$('ogv').hidden=false;$('ogm').textContent='';$('ogr').hidden=true};
+$('ogx').onclick=()=>{$('ogv').hidden=true};
+$('ogp').onclick=()=>$('ogf').click();$('ogf').onchange=ogList;
+addEventListener('keydown',e=>{if(e.code=='Escape'&&!$('ogv').hidden)$('ogv').hidden=true});
+$('ogg').onclick=async()=>{
+  const fl=[...$('ogf').files],m=$('ogm'),r=$('ogr');if(!fl.length){m.textContent=t('ogNone');return}
+  $('ogg').disabled=true;r.hidden=false;r.value=0;
+  try{
+    const q=+$('ogs').value,nm=$('ogn').checked?1:0,res=[];
+    for(let i=0;i<fl.length;i++){
+      const f=fl[i],base=f.name.replace(/\.[^.]+$/,'')||'audio',bytes=new Uint8Array(await f.arrayBuffer());
+      const upd=p=>{r.value=Math.round((i+p)/fl.length*100);m.textContent=t('ogWork',f.name,r.value)};upd(0);await wait();
+      if(/\.ogg$/i.test(f.name)&&!nm){res.push({n:base+'.ogg',d:bytes});continue}
+      res.push({n:base+'.ogg',d:await ogCached(bytes,q,nm,upd)});
+    }
+    const sz=res.reduce((a,b)=>a+b.d.length,0)/1048576;
+    if(res.length==1)saveBlob(new Blob([res[0].d],{type:'audio/ogg'}),res[0].n);
+    else{const used=new Map();saveBlob(zip(res.map(x=>{const c=used.get(x.n)||0;used.set(x.n,c+1);return c?{n:x.n.replace(/\.ogg$/,'-'+c+'.ogg'),d:x.d}:x})),'ogg-audio.zip')}
+    r.value=100;m.textContent=t('ogDone',res.length,sz.toFixed(1));
+  }catch(err){m.textContent=t('ogErr',err.message||String(err))}
+  $('ogg').disabled=false;
+};
+Object.assign(T.ru,{ogB:'🎵 Конвертер в OGG',ogT:'Конвертер в OGG',ogH:'Psych, Codename и V-Slice читают звук только в формате .ogg (Vorbis). Выбери mp3, wav, m4a, flac и т.д., получишь готовые .ogg для игры. Всё считается на твоём устройстве, файлы никуда не загружаются.',ogF:'📂 Выбрать файлы',ogQ:'Качество OGG',ogQ1:'Компактное (~96 кбит/с)',ogQ2:'Обычное (~128 кбит/с)',ogQ3:'Высокое (~190 кбит/с)',ogN:'Выровнять громкость (пик −1 дБ)',ogGo:'Конвертировать и скачать',oggc:'Конвертировать звук в .ogg при скачивании (так нужно игре)',ogNone:'Сначала выбери файлы.',ogWork:(n,p)=>`Конвертирую ${n}: ${p}%`,ogDone:(n,s)=>`Готово: ${n} шт., ${s} МБ.`,ogErr:m=>`Не получилось: ${m}`,ogOk:n=>`Звук сконвертирован в .ogg (${n} шт.), скачиваю архив.`,tSh:'Перемешать стрелки выделения',tRv:'Развернуть выделение по времени'});
+Object.assign(T.en,{ogB:'🎵 OGG converter',ogT:'OGG converter',ogH:'Psych, Codename and V-Slice only read .ogg (Vorbis) audio. Pick mp3, wav, m4a, flac and so on, and get game-ready .ogg files. Everything runs on your device, nothing is uploaded.',ogF:'📂 Pick files',ogQ:'OGG quality',ogQ1:'Compact (~96 kbps)',ogQ2:'Normal (~128 kbps)',ogQ3:'High (~190 kbps)',ogN:'Normalize volume (peak −1 dB)',ogGo:'Convert and download',oggc:'Convert audio to .ogg on download (the game needs it)',ogNone:'Pick some files first.',ogWork:(n,p)=>`Converting ${n}: ${p}%`,ogDone:(n,s)=>`Done: ${n} file(s), ${s} MB.`,ogErr:m=>`Failed: ${m}`,ogOk:n=>`Audio converted to .ogg (${n} file(s)), downloading the archive.`,tSh:'Shuffle lanes of the selection',tRv:'Reverse the selection in time'});
+
 applyLang();
 </script>
 </body>
